@@ -5,7 +5,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [runnersio-4vcpu-ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
@@ -32,7 +32,7 @@ jobs:
           tools/sync.sh /tmp/fake
           test -f /tmp/fake/plugins/Demo/common/UiKit.hpp && cat /tmp/fake/plugins/Demo/common/VERSION
   windows:
-    runs-on: ubuntu-latest
+    runs-on: runnersio-4vcpu-ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - run: sudo apt-get update && sudo apt-get install -y g++-mingw-w64-x86-64
