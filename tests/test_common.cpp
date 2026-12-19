@@ -147,6 +147,18 @@ static void testConvolver() {
     std::vector<float> o2(4 * B); for (int b = 0; b < 4; ++b) c.process(x.data() + b * B, o2.data() + b * B);
     float w2 = 0; for (int n = 2 * B; n < 4 * B; ++n) w2 = std::max(w2, std::fabs(o2[n] - x[n - 5]));
     CHECK(w2 < 1e-4f, "kernel swap %g", w2);
+    // copyKernel() gives exactly what setKernel() gives: for the first kernel, for a swap, and when the two are out of step
+    Convolver p, q, s; p.init(B, 512); q.init(B, 512); s.init(B, 512); bool same = true;
+    std::vector<float> op(B), oq(B), os(B);
+    s.setKernel(d.data(), 8);
+    for (int b = 0; b < 12; ++b) {
+        if (b == 0) { p.setKernel(h.data(), L); q.copyKernel(p); }
+        if (b == 2) { p.setKernel(d.data(), 8); q.copyKernel(p); }
+        if (b == 4) { p.setKernel(h.data(), L); q.copyKernel(p); s.copyKernel(p); }
+        p.process(x.data() + b * B, op.data()); q.process(x.data() + b * B, oq.data()); s.process(x.data() + b * B, os.data());
+        for (int i = 0; i < B; ++i) same = same && op[i] == oq[i] && (b < 5 || op[i] == os[i]);
+    }
+    CHECK(same, "copyKernel differs from setKernel");
 }
 
 static void testTyped() {

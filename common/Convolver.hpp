@@ -37,6 +37,16 @@ public:
         if (!primed) { cur = s; primed = true; pending = false; } else pending = true;
     }
 
+    // the same as calling setKernel() with the kernel last given to o, without transforming it again (for the other channel
+    // of a stereo pair). Both must have had the same init().
+    void copyKernel(const Convolver& o) {
+        if (&o == this || !o.primed || o.B != B || o.P != P) return;
+        const int from = o.pending ? 1 - o.cur : o.cur, s = 1 - cur;
+        used[s] = o.used[from];
+        std::copy(o.part[from].begin(), o.part[from].begin() + (size_t)used[s] * N, part[s].begin());
+        if (!primed) { cur = s; primed = true; pending = false; } else pending = true;
+    }
+
     // in and out may be the same buffer; exactly block() samples
     void process(const float* in, float* out) {
         // slide the input history: [previous block | this block]
