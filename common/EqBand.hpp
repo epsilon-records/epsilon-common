@@ -8,7 +8,7 @@
 //   - a zero-latency digital filter: Cascade, trapezoidal (TPT) state-variable filters, pre-warped per section.
 // Each second-order section is   (b2 s^2 + b1 s + b0) / (s^2 + k s + 1),   first-order (b1 s + b0) / (s + 1),
 // with s normalised to the section frequency fc. The band's overall gain is folded into the first section.
-// License: MITNC-1.0.
+// License: MIT.
 #pragma once
 #include <algorithm>
 #include <cmath>

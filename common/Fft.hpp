@@ -1,5 +1,5 @@
 // epsilon-common — small iterative radix-2 complex FFT (power-of-two sizes), for analyzers and FFT convolution.
-// License: MITNC-1.0.
+// License: MIT.
 #pragma once
 #include <cmath>
 #include <complex>

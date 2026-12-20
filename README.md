@@ -1,6 +1,6 @@
 # epsilon-common
 
-This repo holds the code shared by the Epsilon Audio plugins (Monolith, Caldera, Obsidian, Strata, Basalt, Gneiss, Mica, Flint, Granite, Magma, Schist, Slate, Talc, Geode and Malachite). It is header-only C++17 under the source-available MITNC-1.0 license.
+This repo holds the code shared by the Epsilon Audio plugins (Monolith, Caldera, Obsidian, Strata, Basalt, Gneiss, Mica, Flint, Granite, Magma, Schist, Slate, Talc, Geode and Malachite). It is header-only C++17 under the MIT license.
 
 Plugins don't depend on this repo when they build. Each plugin keeps a **vendored copy** in `plugins/<Name>/common/`, so its repo still builds on its own and its CI doesn't change. The `VERSION` file in that folder records which epsilon-common commit the copy came from.
 
@@ -68,4 +68,4 @@ CI covers the following:
 
 ## License
 
-See [MITNC-1.0](LICENSE) for the current terms.
+MIT. See [LICENSE](LICENSE).

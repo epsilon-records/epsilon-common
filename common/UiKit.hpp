@@ -1,6 +1,6 @@
 // epsilon-common — shared NanoVG UI pieces for DPF plugin UIs: colour theme, header buttons, hover tips,
 // the HELP window and status flashes. Each plugin keeps its own look by passing its own Theme.
-// Include after DistrhoUI.hpp. License: MITNC-1.0.
+// Include after DistrhoUI.hpp. License: MIT.
 #pragma once
 #include "NanoVG.hpp"
 #include "Platform.hpp"

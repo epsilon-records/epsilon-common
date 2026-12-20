@@ -2,7 +2,7 @@
 // short-term (3 s), integrated (gated: -70 LUFS absolute, -10 LU relative), loudness range (EBU Tech 3342:
 // short-term values, -70 absolute and -20 LU relative gates, 10th to 95th percentile) and true peak (4x
 // oversampled). Stereo; both channels weighted 1. Written in the audio thread, read by the UI (plain floats:
-// a torn read only shows a value from one block earlier). License: MITNC-1.0.
+// a torn read only shows a value from one block earlier). License: MIT.
 #pragma once
 #include "Halfband.hpp"
 #include <algorithm>
