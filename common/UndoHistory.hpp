@@ -7,7 +7,7 @@
 //   undo:           if (history.undo(val, snap)) applySnapshot(snap);
 //   A/B:            if (history.switchTo(1, val, snap)) applySnapshot(snap);
 //
-// License: MIT.
+// License: MITNC-1.0.
 #pragma once
 #include <cstdint>
 #include <functional>

@@ -1,7 +1,7 @@
 // epsilon-common — uniformly partitioned FFT convolution (overlap-save), one channel.
 // process() works on whole blocks, so a caller feeding it sample by sample adds one block of latency. Kernel changes cross-fade over one block, so they are click-free.
 // Not thread-safe: call setKernel() and process() from the same thread (e.g. at block boundaries).
-// License: MIT.
+// License: MITNC-1.0.
 #pragma once
 #include "Fft.hpp"
 #include <algorithm>

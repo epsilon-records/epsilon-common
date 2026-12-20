@@ -1,5 +1,5 @@
 // epsilon-common — small OS helpers for plugin UIs: open a web page, a monotonic clock, and typed characters.
-// On Windows, link with -lshell32 (for ShellExecuteA). License: MIT.
+// On Windows, link with -lshell32 (for ShellExecuteA). License: MITNC-1.0.
 #pragma once
 #include <cctype>
 #include <chrono>

@@ -1,6 +1,6 @@
 // epsilon-common — user preset files: one plain-text file per preset ("symbol=value" lines), the same format
 // and folders on every OS. Missing keys keep their defaults, so presets from older versions still load.
-// License: MIT.
+// License: MITNC-1.0.
 #pragma once
 #include <algorithm>
 #include <cctype>

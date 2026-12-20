@@ -1,5 +1,5 @@
 // epsilon-common — 2x/4x oversampling with linear-phase halfband filters (65 taps, Kaiser window, beta 8).
-// The up-sampler's latency is half the total. License: MIT.
+// The up-sampler's latency is half the total. License: MITNC-1.0.
 #pragma once
 #include <algorithm>
 #include <cmath>
