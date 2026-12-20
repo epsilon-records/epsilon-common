@@ -8,7 +8,7 @@
 // amounts are the plugin's own (it maps them to parameters after mod::matrix).
 //
 // First used in Magma 2.0, whose output this reproduces exactly. Clean-room, generic techniques.
-// License: MIT.
+// License: MITNC-1.0.
 #pragma once
 #include <algorithm>
 #include <cmath>
