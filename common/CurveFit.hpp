@@ -1,7 +1,7 @@
 // epsilon-common — fit a small set of EQ bands to a target curve (dB over log frequency).
 // Used for drawing a curve (EQ Sketch) and for matching a reference spectrum (EQ Match).
 // Method: greedy placement at the largest remaining error, then Levenberg-Marquardt on all band
-// parameters (log frequency, gain, log Q) against the dB error. Generic least-squares, MITNC-1.0 license.
+// parameters (log frequency, gain, log Q) against the dB error. Generic least-squares, see the accompanying LICENSE file.
 #pragma once
 #include "EqBand.hpp"
 #include <algorithm>
