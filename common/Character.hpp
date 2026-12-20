@@ -4,7 +4,7 @@
 //   Vintage:  Warm plus a gentle tone (a little low-end weight, softened top) and slow random drift
 // Drive (0-1) sets how hard the stage is pushed; small signals keep unity gain, so drive changes the colour,
 // not the level. drift() is a slow random value in [-1, 1] that hosts can also use (e.g. to wobble a
-// threshold). Generic waveshaping and filtering only. License: MIT.
+// threshold). Generic waveshaping and filtering only. License: see the accompanying LICENSE file.
 #pragma once
 #include "EqBand.hpp"
 #include <cmath>

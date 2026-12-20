@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Copy epsilon-common's headers into a plugin repo (vendored, so each plugin builds on its own).
 #   tools/sync.sh [-f] <path-to-plugin-repo> [PluginName]
-# Writes <repo>/plugins/<Name>/common/*.hpp and a VERSION file naming the epsilon-common commit.
+# Writes <repo>/plugins/<Name>/common/*.hpp, LICENSE and a VERSION file naming the epsilon-common commit.
 # -f: allow syncing from an epsilon-common checkout with uncommitted changes.
 set -euo pipefail
 force=0
@@ -15,17 +15,23 @@ if [ $# -ge 2 ]; then name="$2"; else
 fi
 dest="$repo/plugins/$name/common"
 [ -d "$repo/plugins/$name" ] || { echo "no plugins/$name in $repo" >&2; exit 2; }
-if [ $force -eq 0 ] && [ -n "$(git -C "$here" status --porcelain -- common)" ]; then
-  echo "epsilon-common has uncommitted changes in common/ (use -f to sync anyway)" >&2; exit 1
+if [ $force -eq 0 ] && [ -n "$(git -C "$here" status --porcelain -- common LICENSE)" ]; then
+  echo "epsilon-common has uncommitted changes in common/ or LICENSE (use -f to sync anyway)" >&2; exit 1
 fi
 rev="$(git -C "$here" rev-parse --short HEAD 2>/dev/null || echo unknown)"
-[ -n "$(git -C "$here" status --porcelain -- common)" ] && rev="$rev-dirty"
+[ -n "$(git -C "$here" status --porcelain -- common LICENSE)" ] && rev="$rev-dirty"
+# Validate before touching an existing snapshot, including forced syncs.
+if [ ! -f "$here/LICENSE" ] || ! grep -q '[^[:space:]]' "$here/LICENSE"; then
+  echo "Missing or empty epsilon-common LICENSE" >&2
+  exit 1
+fi
 mkdir -p "$dest"
+cp "$here/LICENSE" "$dest/LICENSE"
 find "$dest" -maxdepth 1 -name '*.hpp' -delete
 cp "$here"/common/*.hpp "$dest"/
 {
   echo "epsilon-common $rev ($(date -u +%Y-%m-%d))"
-  echo "https://github.com/natehouk/epsilon-common"
+  echo "https://github.com/epsilon-records/epsilon-common"
   echo "Vendored copy: do not edit here. Change epsilon-common, then run tools/sync.sh."
 } > "$dest/VERSION"
 echo "synced epsilon-common $rev -> plugins/$name/common ($(ls "$dest"/*.hpp | wc -l) headers)"

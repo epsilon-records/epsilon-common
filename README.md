@@ -1,6 +1,6 @@
 # epsilon-common
 
-This repo holds the code shared by the Epsilon Audio plugins (Monolith, Caldera, Obsidian, Strata, Basalt, Gneiss, Mica, Flint, Granite, Magma, Schist, Slate, Talc, Geode and Malachite). It is header-only C++17 under the MIT license.
+This repo holds the code shared by the Epsilon Audio plugins (Monolith, Caldera, Obsidian, Strata, Basalt, Gneiss, Mica, Flint, Granite, Magma, Schist, Slate, Talc, Geode and Malachite). It is header-only C++17 under the terms in [LICENSE](LICENSE).
 
 Plugins don't depend on this repo when they build. Each plugin keeps a **vendored copy** in `plugins/<Name>/common/`, so its repo still builds on its own and its CI doesn't change. The `VERSION` file in that folder records which epsilon-common commit the copy came from.
 
@@ -35,7 +35,7 @@ Preset folders:
 
 ```sh
 # from this repo, with a clean checkout
-tools/sync.sh ../slate            # copies common/*.hpp to ../slate/plugins/Slate/common/
+tools/sync.sh ../slate            # copies common/*.hpp and LICENSE to ../slate/plugins/Slate/common/
 ```
 
 ```cpp
@@ -43,7 +43,7 @@ tools/sync.sh ../slate            # copies common/*.hpp to ../slate/plugins/Slat
 #include "common/UiKit.hpp"
 ```
 
-To change shared code, edit it **here**, run the tests, commit, then sync it into each plugin as that plugin is updated. Don't edit the vendored copies.
+To change shared code, edit it **here**, run the tests, commit, then sync it into each plugin as that plugin is updated. Keep the matching LICENSE and VERSION with each snapshot. Don't edit the vendored copies.
 
 ## Rules
 
@@ -68,4 +68,4 @@ CI covers the following:
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+See [LICENSE](LICENSE) for this revision. Earlier MIT grants remain unchanged.
