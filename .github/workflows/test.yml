@@ -12,6 +12,8 @@ concurrency:
 
 jobs:
   test:
+    # Preserve the required check names while pinning the actual macOS image.
+    name: test (${{ matrix.os == 'macos-15' && 'macos-latest' || matrix.os }})
     strategy:
       fail-fast: false
       matrix:
